@@ -5,6 +5,8 @@ DeepSeek Harness 插件：对话转储 + 指针复核 + 结论挂原文指针（
 > **配套 [MemPalace](https://github.com/MemPalace/mempalace) 记忆宫殿使用**（MIT 开源，另装）。
 > 本插件把对话原文写进 MemPalace 建的宫殿（wing=存档），并给宫殿里的结论挂原文出处指针。
 
+有问题直接提 [Issue](https://github.com/Acidtc/dsh-transcript-archive/issues)。
+
 ## 做什么
 
 1. **自动转储**：挂 `session/event`，真人输入（`source.kind === 'user'`）加助手文本回复凑成问答对，写进记忆宫殿 `wing=存档 room=转储`。正文以 `【对话记录】` 开头（`recall.mjs` 默认排除这类转储，不污染默认召回）。ledger 去重。
