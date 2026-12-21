@@ -1,0 +1,4 @@
+# dsh-transcript-archive: 对话转储（自插入，无需改 profile cordis.patch.yml）
+- insert:
+    - id: transcript-archive
+      name: dsh-transcript-archive
