@@ -9,7 +9,7 @@
 //   D. 工具 link_conclusion_source：给结论抽屉挂「原文出处指针」（在结论正文末尾加一行指向存档抽屉）
 //
 // 安全：所有钩子 try/catch；写宫殿失败只记日志不回调；不改宿主其它组件。
-import { callLoose, appendDone, loadDone, acceptUserText, describeDrawer, WING, ROOM, LEDGER } from './lib/store.mjs';
+import { callLoose, appendDone, loadDone, acceptUserText, describeDrawer, transcriptBody, WING, ROOM, LEDGER } from './lib/store.mjs';
 import { pointerAudit, linkSource, backfill } from './lib/audit.mjs';
 
 const name = 'transcript-archive';
@@ -49,7 +49,7 @@ export function apply(ctx) {
   async function archiveOne(sid, turn, reply, replySeq) {
     const key = sid + '|' + turn.seq;
     if (done.has(key)) return false;
-    const body = '【对话记录】' + turn.text + (reply ? '\n\n' + reply : '');
+    const body = transcriptBody(sid, turn.time, turn.seq, turn.text, reply);
     const r = await callLoose('mempalace_add_drawer', { wing: WING, room: ROOM, content: body });
     if (r && r.success !== false && !r.__rpcError) {
       done.add(key);

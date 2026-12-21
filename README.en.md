@@ -11,7 +11,7 @@ Found a problem? Open an [Issue](https://github.com/Acidtc/dsh-transcript-archiv
 
 ## What it does
 
-1. **Auto archiving**: hooks `session/event`, pairs a real user message (`source.kind === 'user'`) with the assistant's text reply, and stores the pair in the memory palace under `wing=存档 room=转储`. The body starts with `【对话记录】` (`recall.mjs` excludes such dumps by default, so they don't pollute normal recall). De-duplicated via a ledger.
+1. **Auto archiving**: hooks `session/event`, pairs a real user message (`source.kind === 'user'`) with the assistant's text reply, and stores the pair in the memory palace under `wing=存档 room=转储`. The body carries a leading header `〔时间=… 会话=… 轮次=…〕` (time / session / turn) followed by `【对话记录】` (`recall.mjs` excludes such dumps by default, so they don't pollute normal recall). De-duplicated via a ledger. (Since v0.1.1 new entries carry the header; older entries are unchanged.)
 2. **Tool `transcript_archive_backfill`**: scans DSH session files and backfills real Q&A pairs after `since` (default: today). `dry: true` reports counts only.
 3. **Tool `pointer_audit`**: scans every drawer pointer in MEMORY.md and index cards, reads them back, and compares label tokens — reports SUSPICIOUS / MISSING.
 4. **Tool `link_conclusion_source`**: attaches a source pointer to a conclusion drawer (appends a line `原文出处：drawer_xxx` to the body), then reads it back to verify.

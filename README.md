@@ -11,7 +11,7 @@ DeepSeek Harness 插件：对话转储 + 指针复核 + 结论挂原文指针（
 
 ## 做什么
 
-1. **自动转储**：挂 `session/event`，真人输入（`source.kind === 'user'`）加助手文本回复凑成问答对，写进记忆宫殿 `wing=存档 room=转储`。正文以 `【对话记录】` 开头（`recall.mjs` 默认排除这类转储，不污染默认召回）。ledger 去重。
+1. **自动转储**：挂 `session/event`，真人输入（`source.kind === 'user'`）加助手文本回复凑成问答对，写进记忆宫殿 `wing=存档 room=转储`。正文头部带 `〔时间=… 会话=… 轮次=…〕`，随后是 `【对话记录】`（`recall.mjs` 默认排除这类转储，不污染默认召回）。ledger 去重。（v0.1.1 起新写入的条目带头部；旧条目保持原样。）
 2. **工具 `transcript_archive_backfill`**：扫描 DSH session 文件，补转 `since`（默认今天）之后的真人问答。`dry: true` 只报数。
 3. **工具 `pointer_audit`**：扫 MEMORY.md + 索引卡里的所有 drawer 指针，读回比对标签词元，报 SUSPICIOUS / MISSING。
 4. **工具 `link_conclusion_source`**：给一条结论抽屉挂原文出处指针（正文末尾追加一行 `原文出处：drawer_xxx`），改完回读验证。
