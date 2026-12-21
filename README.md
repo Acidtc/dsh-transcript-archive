@@ -41,6 +41,20 @@ DeepSeek Harness 插件：对话转储 + 指针复核 + 结论挂原文指针（
 - DeepSeek Harness 0.2+（作者在 0.3.0-rc.4 上实测）
 - [MemPalace](https://github.com/MemPalace/mempalace) 记忆宫殿的 HTTP MCP 服务在跑（默认 `http://127.0.0.1:19530/mcp`）
 
+### 配置关键点：ledger 路径必须跟记忆宫殿同盘
+
+去重 ledger 默认**不是** `homedir()`（那会落到 `C:\Users\<用户>\.mempalace\`），而是跟着记忆宫殿的 `.mempalace` 根走：
+
+```
+$DSH_HOME/../memory_station/.mempalace/ledger/transcript_archived.jsonl
+```
+
+兜底是 `E:/memory_station/.mempalace/ledger/`。这样不管 DSH 从哪启动，写入的 ledger 都和手工维护的 ledger 在同一份，不会分家。
+
+想自定义就用 `TA_LEDGER` 环境变量（优先级最高）。
+
+> **踩过的坑（2026-12-21）**：v0.1.1 用 `homedir()` 当默认路径，真实运行时写进了 `C:\Users\<user>\.mempalace\`，跟 `E:\memory_station\.mempalace\` 分家——表面上「没写入」，实际写去了另一份 ledger，两边数据对不上。v0.1.2 修掉。
+
 ### 方式一：本地安装
 1. 把插件目录放到任意路径（如 `~/.dsh/local-plugins/dsh-transcript-archive`）
 2. 编辑 profile 的 `package.json`（`$DSH_HOME/profiles/desktop/package.json`）：

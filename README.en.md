@@ -41,6 +41,20 @@ Works out of the box with the defaults above.
 - DeepSeek Harness 0.2+ (tested by the author on 0.3.0-rc.4)
 - A running HTTP MCP endpoint of a [MemPalace](https://github.com/MemPalace/mempalace) memory palace (default `http://127.0.0.1:19530/mcp`)
 
+### Key config point: the dedup ledger lives next to the palace, not in `homedir()`
+
+The dedup ledger defaults to the palace's `.mempalace` root, **not** `homedir()`:
+
+```
+$DSH_HOME/../memory_station/.mempalace/ledger/transcript_archived.jsonl
+```
+
+with `E:/memory_station/.mempalace/ledger/` as fallback. This keeps the plugin's ledger and the manually maintained ledger in one place no matter where DSH boots from.
+
+Override with the `TA_LEDGER` env var (highest priority).
+
+> **Pitfall hit on 2026-12-21**: v0.1.1 used `homedir()`, so the real runtime wrote to `C:\Users\<user>\.mempalace\` while the maintained ledger lived in `E:\memory_station\.mempalace\` — it looked like nothing was being archived, but the data had simply split into two ledgers. Fixed in v0.1.2.
+
 ### Option 1: local install
 1. Put the plugin directory anywhere (e.g. `~/.dsh/local-plugins/dsh-transcript-archive`)
 2. Edit the profile's `package.json` (`$DSH_HOME/profiles/desktop/package.json`):
