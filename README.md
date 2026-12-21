@@ -1,5 +1,7 @@
 # dsh-transcript-archive
 
+中文 | [English](README.en.md)
+
 DeepSeek Harness 插件：对话转储 + 指针复核 + 结论挂原文指针（三合一）。
 
 > **配套 [MemPalace](https://github.com/MemPalace/mempalace) 记忆宫殿使用**（MIT 开源，另装）。
