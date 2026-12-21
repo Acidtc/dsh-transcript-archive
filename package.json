@@ -1,6 +1,6 @@
 {
   "name": "dsh-transcript-archive",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "main": "index.js",
   "description": "DeepSeek Harness 对话转储插件：把真人输入+助手回复存进记忆宫殿 wing=存档 room=转储（原文留存），附补转储、指针复核、结论挂原文出处三个工具。",
