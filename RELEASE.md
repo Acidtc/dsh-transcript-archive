@@ -1,5 +1,8 @@
 # dsh-transcript-archive — 发布说明（0.1.0）
 
+## 0.2.0（2026-12-30）
+
+- 新增价值筛选层（lib/filter.mjs）：纯寒暄（短问短答）不再写宫殿，省信噪比。信号词/长输入/长回复均保留，拿不准一律保留。跳过轮次记 ledger（src=plugin-skipped / plugin-backfill-skipped），backfill 不重复扫。设 TA_FILTER=off 关闭。README 同步。
 ## 描述（仓库 About / 一句话）
 
 中文长描述：

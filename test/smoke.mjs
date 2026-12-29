@@ -18,4 +18,15 @@ assert.equal(typeof handlers['session/event'], 'function');
 handlers['session/event']({ id: 'test' }, { type: 'user/message', seq: 1, data: { source: { kind: 'runtime-context' }, content: [] } });
 handlers['session/event']({ id: 'test' }, { type: 'user/message', seq: 2, data: { source: { kind: 'user' }, content: [{ type: 'text', text: '短' }] } });
 handlers['session/event']({ id: 'test' }, { type: 'assistant/message', seq: 3, data: { message: { content: [{ type: 'text', text: '回复' }] } } });
+
+// 4) 筛选层（2026-12-30 加）
+import { isSmallTalk, filterEnabled } from '../lib/filter.mjs';
+assert.equal(isSmallTalk('好的', '好的，没问题。'), true, '短问短答=寒暄');
+assert.equal(isSmallTalk('晚安，我去睡了', '晚安。'), true, '寒暄跳过');
+assert.equal(isSmallTalk('我更新了 你把该做的做了', '（长回复……'.repeat(20)), false, '短指令长回复=保留');
+assert.equal(isSmallTalk('这个先存下 万一复杂任务你可以提醒我用这个插件', ''), false, '有「存」信号=保留');
+assert.equal(isSmallTalk('这是一段超过三十个字的输入，说了很多具体的事情和细节，绝对不是寒暄', ''), false, '长输入=保留');
+assert.equal(isSmallTalk('报错了 怎么回事', ''), false, '有「报错」信号=保留');
+assert.equal(filterEnabled(), true, '默认开筛选');
+
 console.log('ALL TESTS PASSED');

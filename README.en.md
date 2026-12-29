@@ -29,6 +29,17 @@ Found a problem? Open an [Issue](https://github.com/Acidtc/dsh-transcript-archiv
 
 Works out of the box with the defaults above.
 
+## Value filter (added 2026-12-30, v0.2.0)
+
+Pure small talk (short question, short answer) no longer enters the palace, improving signal-to-noise. Local rules, no LLM:
+
+- Signal words (remember/save/decide/error/upgrade/install/delete/configure/why/plugin/repo...) → keep
+- User input ≥30 chars → keep
+- User <30 chars AND assistant reply <100 chars → skip (small talk)
+- Unsure → keep (missing a save is covered by palace-debt; a wrong save can't be undone)
+
+Skipped turns are also recorded in the ledger (src=plugin-skipped), so backfill won't rescan them. Set `TA_FILTER=off` to disable.
+
 ## Filtering (keeps the archive clean)
 
 - Only sessions from the default workspace (directory name contains `deepseek-harness`) are archived; on-duty / automation workspaces are skipped

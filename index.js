@@ -10,6 +10,8 @@
 //
 // 安全：所有钩子 try/catch；写宫殿失败只记日志不回调；不改宿主其它组件。
 import { callLoose, appendDone, loadDone, acceptUserText, describeDrawer, transcriptBody, WING, ROOM, LEDGER } from './lib/store.mjs';
+import { isSmallTalk, filterEnabled } from './lib/filter.mjs';
+
 import { pointerAudit, linkSource, backfill } from './lib/audit.mjs';
 
 const name = 'transcript-archive';
@@ -49,6 +51,12 @@ export function apply(ctx) {
   async function archiveOne(sid, turn, reply, replySeq) {
     const key = sid + '|' + turn.seq;
     if (done.has(key)) return false;
+    if (filterEnabled() && isSmallTalk(turn.text, reply)) {
+      done.add(key); // 寒暄也记账，避免 backfill 重复扫
+      appendDone({ k: key, ts: turn.time || Date.now(), session: sid, seq: turn.seq, replySeq: replySeq || 0, drawer: '', src: 'plugin-skipped' });
+      ctx.logger?.info?.('transcript-archive: 寒暄跳过 ' + String(turn.text || '').slice(0, 20));
+      return false;
+    }
     const body = transcriptBody(sid, turn.time, turn.seq, turn.text, reply);
     const r = await callLoose('mempalace_add_drawer', { wing: WING, room: ROOM, content: body });
     if (r && r.success !== false && !r.__rpcError) {
