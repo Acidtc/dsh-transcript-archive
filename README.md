@@ -38,7 +38,7 @@ DeepSeek Harness 插件：对话转储 + 指针复核 + 结论挂原文指针（
 ## 安装
 
 ### 前置
-- DeepSeek Harness 0.2+（作者在 0.3.0-rc.4 上实测）
+- DeepSeek Harness 0.2+（作者在 0.3.0-rc.4 上实测；2026-12-29 已在 0.4.0-rc.1 上验证可用）
 - [MemPalace](https://github.com/MemPalace/mempalace) 记忆宫殿的 HTTP MCP 服务在跑（默认 `http://127.0.0.1:19530/mcp`）
 
 ### 配置关键点：ledger 路径必须跟记忆宫殿同盘
